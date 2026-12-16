@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="./Profile%20PNG/06-logo-font-widescreen-16x9.png" alt="Screenly — Mindful Screen Time Tracker" width="100%" />
-</p>
+![Screenly — Mindful Screen Time Tracker](assets/banner.png)
 
 <h1 align="center">Screenly : Mindful Screen Time Tracker</h1>
 
@@ -24,7 +22,7 @@
 
 | Live Bento Dashboard | Toolbar Popup &amp; Focus Mode | Shareable Report Card |
 | :---: | :---: | :---: |
-| ![Live Bento Dashboard](./screenshots/01-live-bento-dashboard.png) | ![Toolbar Popup and Focus Mode](./screenshots/02-toolbar-popup-and-focus.png) | ![Shareable Report Card](./screenshots/03-shareable-report-card.png) |
+| ![Live Bento Dashboard](screenshots/01-live-bento-dashboard.png) | ![Toolbar Popup and Focus Mode](screenshots/02-toolbar-popup-and-focus.png) | ![Shareable Report Card](screenshots/03-shareable-report-card.png) |
 
 ---
 
