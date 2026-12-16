@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & release output (rebuilt cleanly via `npm run build`)
+dist/
+releases/
+
+# Logs & caches
+*.log
+*.tsbuildinfo
+.vite/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.env
+.env.*

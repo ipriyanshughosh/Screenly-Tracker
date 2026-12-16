@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-brand: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Style Script", "Syne", cursive;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --bg-canvas: #000000;
+  --bg-card: #080b09;
+  --bg-card-top: #0c120f;
+  --bg-card-bottom: #060908;
+  --bg-subcard: #101613;
+  --bg-control: #131b17;
+  --bg-control-hover: #1b2721;
+  --bg-segmented: #090e0b;
+  --bg-segmented-active: #1a2720;
+  --bg-modal: #090d0b;
+  --bg-popover: #101714;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-hairline-strong: rgba(255, 255, 255, 0.2);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+
+  --text-primary: #ffffff;
+  --text-secondary: #b8c2bc;
+  --text-muted: #798780;
+
+  --btn-primary-bg: #17c662;
+  --btn-primary-hover: #24dc73;
+  --btn-primary-text: #031209;
+  --accent-color: #17c662;
+  --accent-highlight: #f5ff6c;
+  --accent-soft: rgba(23, 198, 98, 0.16);
+  --track-gradient: linear-gradient(90deg, #17c662 0%, #f5ff6c 100%);
+
+  --ring-track: rgba(255, 255, 255, 0.09);
+  --track-bg: rgba(255, 255, 255, 0.08);
+  --scroll-thumb: rgba(161, 161, 170, 0.34);
+  --scroll-thumb-hover: rgba(161, 161, 170, 0.56);
+
+  --heat-0: #111815;
+  --heat-1: #064e2b;
+  --heat-2: #0d7a42;
+  --heat-3: #17c662;
+  --heat-4: #f5ff6c;
+
+  --snow-color: rgba(255, 255, 255, 0.78);
+  --snow-glow: rgba(255, 255, 255, 0.22);
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.screenly-wordmark {
+  font-family: var(--font-brand);
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+@keyframes screenlyWordmarkReveal {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    clip-path: inset(-6px 100% -6px -6px);
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    clip-path: inset(-6px -6px -6px -6px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.screenly-wordmark-reveal {
+  display: inline-block;
+  will-change: opacity, transform, clip-path, filter;
+  animation: screenlyWordmarkReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.screenly-card {
+  background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bottom) 100%);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  box-shadow: var(--highlight-top), var(--card-shadow);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms var(--spring-ease);
+}
+
+.screenly-subcard {
+  background-color: var(--bg-subcard);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+}
+
+.screenly-modal-surface {
+  background-color: var(--bg-modal);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--highlight-top), var(--modal-shadow);
+}
+
+.screenly-popover-surface {
+  background-color: var(--bg-popover);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--highlight-top), var(--modal-shadow);
+}
+
+.screenly-glass-btn {
+  background-color: var(--bg-control);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--highlight-top);
+  transition:
+    transform 160ms var(--spring-ease),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 150ms ease;
+}
+
+.screenly-glass-btn:hover:not(:disabled) {
+  background-color: var(--bg-control-hover);
+  border-color: var(--border-hairline-strong);
+}
+
+.screenly-glass-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.screenly-primary-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+  transition:
+    transform 160ms var(--spring-ease),
+    background-color 160ms ease,
+    opacity 150ms ease;
+}
+
+.screenly-primary-btn:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+
+.screenly-primary-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.screenly-bento-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .screenly-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .screenly-bento-grid {
+    grid-template-columns: minmax(320px, 1.06fr) minmax(0, 1.54fr) minmax(0, 1.12fr);
+    grid-template-rows: 432px 396px;
+    align-items: stretch;
+  }
+}
+
+/* Cross-browser styled range slider for mobile & desktop parity */
+.screenly-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-color) 0%,
+    var(--accent-highlight) var(--range-pct, 50%),
+    rgba(255, 255, 255, 0.14) var(--range-pct, 50%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  outline: none;
+  touch-action: none;
+}
+
+.screenly-range-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.screenly-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: var(--accent-highlight);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 140ms var(--spring-ease);
+}
+
+.screenly-range-slider:hover::-webkit-slider-thumb,
+.screenly-range-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.screenly-range-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.screenly-range-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-highlight) 100%);
+}
+
+.screenly-range-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-highlight);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+/* GPU-composited animations */
+@keyframes screenlyLogoEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes screenlyAuraPulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes screenlyPopoverEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenlyModalZoom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenlySpinOnce {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes screenlyBreathe {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.screenly-logo-enter {
+  animation: screenlyLogoEnter 620ms var(--spring-ease) both;
+}
+
+.screenly-logo-aura {
+  animation: screenlyAuraPulse 4.2s ease-in-out infinite;
+}
+
+.screenly-popover-enter {
+  animation: screenlyPopoverEnter 300ms var(--spring-ease) both;
+}
+
+.screenly-modal-zoom {
+  animation: screenlyModalZoom 380ms var(--spring-ease) both;
+}
+
+.screenly-spin-once {
+  animation: screenlySpinOnce 720ms var(--spring-ease) both;
+}
+
+.screenly-breathe-ring {
+  animation: screenlyBreathe 4.2s ease-in-out infinite;
+}
+
+/* Smooth CSS Grid FAQ accordion transition */
+.screenly-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms var(--spring-ease),
+    opacity 320ms ease;
+}
+
+.screenly-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.screenly-accordion-inner {
+  overflow: hidden;
+}
+
+.screenly-scroll {
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.34) transparent;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screenly-scroll::-webkit-scrollbar-track {
+  margin: 4px 0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.34) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 7px;
+  height: 11px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 7px 7px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 2.5L8.5 7H1.5Z' fill='%2388968f'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 7.5L1.5 3H8.5Z' fill='%2388968f'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(161, 161, 170, 0.34);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(161, 161, 170, 0.58);
+}
+
+.screenly-signature {
+  color: var(--text-muted);
+  transition: color 200ms ease;
+}
+
+.screenly-signature:hover {
+  color: var(--text-secondary);
+}
+
+.screenly-signature-heart {
+  display: inline-block;
+  transition: transform 240ms var(--spring-ease);
+}
+
+.screenly-signature:hover .screenly-signature-heart {
+  transform: scale(1.2);
+}
+
+/* Automatic December Holiday Edition */
+@keyframes screenlySnowDriftA {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 112vh, 0);
+  }
+}
+
+@keyframes screenlySnowDriftB {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(10px, 112vh, 0);
+  }
+}
+
+.screenly-snow-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 25;
+  opacity: 1;
+}
+
+.screenly-snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: var(--snow-color);
+  box-shadow: 0 0 4px var(--snow-glow);
+  pointer-events: none;
+}
+
+.screenly-snow-drift-a {
+  animation: screenlySnowDriftA var(--fall-duration, 15s) linear var(--fall-delay, 0s) infinite;
+}
+
+.screenly-snow-drift-b {
+  animation: screenlySnowDriftB var(--fall-duration, 17s) linear var(--fall-delay, 0s) infinite;
+}
+
+/* Scroll-triggered reveal & soft exit below fold */
+.screenly-scroll-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 520ms var(--spring-ease),
+    transform 520ms var(--spring-ease);
+  will-change: opacity, transform;
+}
+
+.screenly-scroll-reveal[data-visible="false"] {
+  opacity: 0.14;
+  transform: translate3d(0, 18px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .screenly-snow-overlay {
+    display: none !important;
+  }
+}

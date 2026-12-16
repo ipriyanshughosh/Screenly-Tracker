@@ -1,0 +1,23 @@
+---
+name: Bug Report
+about: Report a UI glitch, tracking issue, or browser compatibility bug in Screenly
+title: "[Bug]: "
+labels: bug
+---
+
+### Describe the bug
+A clear description of what went wrong.
+
+### Environment
+- **Browser & Version:** (e.g., Chrome 131, Firefox 133, Brave, Edge, Firefox Android)
+- **OS:** (e.g., Windows 11, macOS, Linux, Android)
+- **Screenly Version:** (e.g., v1.0.0)
+- **Theme:** (Dark / Light)
+
+### Steps to reproduce
+1. Open Screenly Popup / Dashboard
+2. Go to ...
+3. Observe ...
+
+### Expected behavior
+What you expected to happen instead.
