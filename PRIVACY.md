@@ -22,12 +22,15 @@ All data stays 100% locally inside your browser profile:
 - `favicon` (Chromium): renders crisp cached local site favicons (`/_favicon/`) without making external icon requests.
 - `notifications` *(optional)*: only requested if you explicitly switch Mindful Break Reminders from the default In-Page Banner to System Notifications.
 
-## 4. User Control & Data Deletion
+## 4. Private / Incognito Tab Guarantee
+By default, Screenly skips private/incognito tabs completely so zero private session data is stored. If you explicitly toggle **Track Private Tabs Privately** inside **Settings → Data &amp; Backup**, Screenly measures total duration only under an anonymous `Private Tab` label — no domain names, URLs, page titles, or favicons from private tabs are ever saved.
+
+## 5. User Control & Data Deletion
 At any time inside **Settings → Data & Backup**, you can:
 - Export all history and rules as JSON or CSV.
 - Import backups locally (`Merge` or `Replace`).
 - Enable automatic retention pruning (`30 Days`, `90 Days`, `1 Year`, or `Keep Forever`).
 - Reset settings only or click **Clear All Data** to permanently erase all local storage and IndexedDB records immediately.
 
-## 5. Contact
-For questions, audits, or security reports, please open an issue on the open-source GitHub repository or reach out via [priyanshughosh.pages.dev](https://priyanshughosh.pages.dev).
+## 6. Contact
+For questions, code audits, or security reports, please open an issue on the [Screenly GitHub Repository](https://github.com/ipriyanshughosh/Screenly-Tracker/issues) or visit [priyanshughosh.pages.dev](https://priyanshughosh.pages.dev).

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUp, ChevronDown, Lock } from 'lucide-react';
+import { ArrowUp, ChevronDown, ExternalLink, Lock } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/screenlyData';
 import { ScrollReveal } from './ScrollReveal';
 import { WebsiteLogo } from './WebsiteLogo';
@@ -76,6 +76,15 @@ export const FaqAndFooter: React.FC = () => {
               className="screenly-primary-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold"
             >
               Download Screenly
+            </a>
+            <a
+              href="https://github.com/ipriyanshughosh/Screenly-Tracker"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="screenly-glass-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+            >
+              <span>GitHub Source</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <button
               type="button"

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Chrome, Code2, Compass, Copy, Download, Flame, Shield } from 'lucide-react';
+import { Check, Chrome, Code2, Compass, Copy, Download, ExternalLink, Flame, Shield } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 import { SlidingTabs } from './SlidingTabs';
 
@@ -53,11 +53,11 @@ const BROWSER_GUIDES: Record<
   },
   source: {
     title: 'Build From Open Source',
-    subtitle: 'Full code & docs live on GitHub (MIT License).',
+    subtitle: 'Full code & docs live cleanly on GitHub (MIT License).',
     outputFolder: 'dist/chromium & dist/firefox',
-    urlHint: 'npm install && npm run typecheck && npm test && npm run build',
+    urlHint: 'git clone https://github.com/ipriyanshughosh/Screenly-Tracker.git',
     steps: [
-      'Clone the open-source Screenly repository from GitHub.',
+      'Clone https://github.com/ipriyanshughosh/Screenly-Tracker.git locally.',
       'Install dependencies with npm install.',
       'Verify types and tests via npm run typecheck && npm test.',
       'Build both extension packages using npm run build.',
@@ -197,31 +197,62 @@ export const InstallOpenSourceSection: React.FC = () => {
                 GitHub under the MIT license.
               </p>
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)]">
+                <a
+                  href="https://github.com/ipriyanshughosh/Screenly-Tracker/blob/main/LICENSE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] transition-colors block"
+                >
                   <div className="font-semibold text-[var(--text-primary)]">LICENSE</div>
                   <div className="text-[11px] text-[var(--text-muted)]">MIT Open Source</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)]">
+                </a>
+                <a
+                  href="https://github.com/ipriyanshughosh/Screenly-Tracker/blob/main/PRIVACY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] transition-colors block"
+                >
                   <div className="font-semibold text-[var(--text-primary)]">PRIVACY.md</div>
                   <div className="text-[11px] text-[var(--text-muted)]">Zero Cloud Charter</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)]">
+                </a>
+                <a
+                  href="https://github.com/ipriyanshughosh/Screenly-Tracker/blob/main/README.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] transition-colors block"
+                >
                   <div className="font-semibold text-[var(--text-primary)]">README.md</div>
                   <div className="text-[11px] text-[var(--text-muted)]">Full Architecture Docs</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)]">
-                  <div className="font-semibold text-[var(--text-primary)]">Manifest V3</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">Zero-Lag Service Worker</div>
-                </div>
+                </a>
+                <a
+                  href="https://github.com/ipriyanshughosh/Screenly-Tracker/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-[var(--bg-control)] border border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] transition-colors block"
+                >
+                  <div className="font-semibold text-[var(--text-primary)]">Releases</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Chromium &amp; Firefox ZIPs</div>
+                </a>
               </div>
             </div>
 
-            <a
-              href="#live-demo"
-              className="screenly-glass-btn w-full py-2.5 rounded-xl text-center text-xs font-semibold"
-            >
-              Try Interactive Playground
-            </a>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <a
+                href="https://github.com/ipriyanshughosh/Screenly-Tracker"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="screenly-primary-btn flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+              >
+                <span>View Source on GitHub</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="#live-demo"
+                className="screenly-glass-btn flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-semibold"
+              >
+                Try Live Playground
+              </a>
+            </div>
           </div>
         </div>
 
