@@ -3,8 +3,8 @@
 Thank you for helping improve **Screenly : Mindful Screen Time Tracker**! Every contribution must preserve our core promises:
 
 - **100% Local & Privacy-First:** Never add external API calls, remote asset fetches, analytics, or network telemetry (`connect-src 'none'` must always hold).
-- **Cross-Browser Compatibility:** Keep both Chromium MV3 (`dist/chromium`) and Firefox Gecko MV3 (`dist/firefox`, including `gecko_android` safe fallbacks) working cleanly.
-- **Lightweight Bundle & Accessible UI:** Avoid unnecessary heavy dependencies, ensure keyboard accessibility (`Tab`, `Esc`), and verify both Dark and Light modes.
+- **Cross-Browser Compatibility:** Keep both Chromium MV3 (`dist/chromium`) and Firefox Gecko MV3 (`dist/firefox`) builds working cleanly.
+- **Lightweight Bundle & Accessible UI:** Avoid unnecessary heavy dependencies, ensure keyboard accessibility (`Tab`, `Esc`), and verify Pitch-Black OLED Dark Mode across all accent presets.
 
 ## Local Development Setup
 

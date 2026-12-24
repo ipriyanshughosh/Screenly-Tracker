@@ -364,8 +364,8 @@ export const FAQ_ITEMS = [
     a: 'When you reach a limit or turn on Focus Mode, Screenly shows a calm 5-second breathing screen to help you pause and stay on track.',
   },
   {
-    q: 'Can I customize themes, colors, and dashboard cards?',
-    a: 'Yes. In Settings -> Appearance, you can switch between Dark and Light mode, pick accent colors, and change the order of all 6 dashboard cards.',
+    q: 'Can I customize accent colors and dashboard cards?',
+    a: 'Yes. In Settings -> Appearance, you can pick an OLED dark accent preset and change the order of all 6 dashboard cards.',
   },
   {
     q: 'Does clearing my browser cache delete my tracking history?',

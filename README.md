@@ -35,7 +35,7 @@
 - **Symmetrical 2×3 Bento Dashboard (`dashboard.html`):** Usage Summary &amp; Smart Highlights, Daily Activity Stacked Bar Chart, Categories Donut, Today's Limit Ring, 24-Hour Heatmap, and Most Used Sites with inline category tagging, expandable cards, custom card ordering (`#1`–`#6`), and keyboard shortcuts (`Alt+F`, `Alt+P`, `Esc`).
 - **Compact Toolbar Popup (`popup.html`):** Real-time 1-second active timer, Today's Limit progress ring, top used domains, quick Focus &amp; Pause controls, and one-click access to the full dashboard.
 - **Offline Auto-Categorizer &amp; Guardrails:** Built-in rules covering 240+ domains across 11 customizable categories, regex/keyword rules, Pomodoro Focus Mode, recurring Focus schedules, eye-rest reminders, and a calm Shadow DOM mindful breathing overlay.
-- **Frosty Mint Obsidian &amp; Clean Light Themes:** Zero-flash startup (`public/theme-init.js`), Dark/Light theme toggle, and 6 accent presets defaulting to Frosty Mint (`#17C662`).
+- **Pitch-Black OLED Dark Theme:** Zero-flash startup (`public/theme-init.js`) with Frosty Mint (`#17C662`) default and 5 additional curated accent presets.
 
 ---
 

@@ -2,6 +2,13 @@
 
 All notable changes to **Screenly : Mindful Screen Time Tracker** will be documented in this file.
 
+## [1.1.0] - 2026-12-24
+
+### Changed
+- **Pitch-Black OLED Dark Mode Only:** Removed Light Mode and the Settings Theme switcher so all Popup, Dashboard, Focus Overlay, and Report Card surfaces stay tuned exclusively for OLED Dark Mode, migrating any legacy saved Light Mode preference cleanly.
+- **Single-Line Top Header with Active Focus Timer:** Tightened desktop header spacing and button widths so `Focus MM:SS · Stop` and all toolbar controls remain aligned on one row without wrapping onto a second line.
+- **Aligned Manifests & Docs:** Bumped version to `1.1.0` across Chrome and Firefox manifests and updated companion docs and website descriptions.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

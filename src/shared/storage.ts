@@ -123,7 +123,7 @@ function mergeSettings(raw: Partial<TrackerSettings> | undefined): TrackerSettin
         : DEFAULT_SETTINGS.retentionPeriod,
     appearance: (() => {
       const baseAppearance = {
-        theme: (raw.appearance?.theme === 'light' ? 'light' : 'oled') as 'oled' | 'light',
+        theme: 'oled' as const,
         accent: raw.appearance?.accent ?? DEFAULT_APPEARANCE.accent,
         holidayHatEnabled:
           typeof raw.appearance?.holidayHatEnabled === 'boolean'

@@ -9,10 +9,10 @@ labels: bug
 A clear description of what went wrong.
 
 ### Environment
-- **Browser & Version:** (e.g., Chrome 131, Firefox 133, Brave, Edge, Firefox Android)
-- **OS:** (e.g., Windows 11, macOS, Linux, Android)
-- **Screenly Version:** (e.g., v1.0.0)
-- **Theme:** (Dark / Light)
+- **Browser & Version:** (e.g., Chrome 131, Firefox 133, Brave, Edge)
+- **OS:** (e.g., Windows 11, macOS, Linux)
+- **Screenly Version:** (e.g., v1.1.0)
+- **Accent Preset:** (e.g., Frosty Mint, Electric Blue)
 
 ### Steps to reproduce
 1. Open Screenly Popup / Dashboard

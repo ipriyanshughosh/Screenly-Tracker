@@ -196,10 +196,10 @@ describe('UI components, accessibility, Portal menus, & themes', () => {
       />,
     );
 
-    // Switch to Light theme + Frosty Mint accent
-    fireEvent.click(screen.getByRole('button', { name: /Light/i }));
+    // Enforce OLED dark theme and verify Frosty Mint accent changes
+    expect(screen.queryByRole('button', { name: /Light/i })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Frosty Mint/i }));
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('oled');
     expect(document.documentElement.style.getPropertyValue('--accent-color')).toBe('#17C662');
     expect(document.documentElement.style.getPropertyValue('--heat-3')).toBe('#17c662');
 
@@ -338,7 +338,7 @@ describe('UI components, accessibility, Portal menus, & themes', () => {
   it('resets all settings to initial defaults in Data & Backup tab while preserving tracked history', async () => {
     const customized: TrackerSettings = {
       ...structuredClone(DEFAULT_SETTINGS),
-      appearance: { theme: 'light', accent: 'rose' },
+      appearance: { theme: 'oled', accent: 'rose' },
       globalDailyLimitSeconds: 7200,
     };
     const onDataMutated = vi.fn(async () => undefined);

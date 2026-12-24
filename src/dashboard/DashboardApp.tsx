@@ -427,18 +427,18 @@ export const DashboardApp: React.FC = () => {
       <SnowfallOverlay enabled={holidayPref.snowEnabled} />
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5 pb-2 flex-1 flex flex-col gap-3 sm:gap-4">
         {/* Top Navigation Bar */}
-        <header className="screenly-card screenly-card-enter px-3.5 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex items-center gap-3">
+        <header className="screenly-card screenly-card-enter px-3.5 sm:px-4 xl:px-5 py-2.5 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 xl:gap-3">
+          <div className="flex items-center gap-2.5 shrink-0 min-w-0">
             <AnimatedLogo
               size="md"
               status={settings.trackingPaused ? 'paused' : isFocusRunning ? 'focus' : 'active'}
               showHolidayHat={holidayPref.hatEnabled}
             />
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
                 <h1 className="screenly-wordmark text-[17px] text-white">Screenly</h1>
                 {isActivelyTracking ? (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 border border-emerald-500/30 text-emerald-400">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 whitespace-nowrap">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
@@ -446,13 +446,13 @@ export const DashboardApp: React.FC = () => {
                     Live
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.05] border border-white/[0.08] text-zinc-400">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.05] border border-white/[0.08] text-zinc-400 whitespace-nowrap">
                     <ShieldCheck className="w-3 h-3 text-emerald-400" />
                     100% Local
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-zinc-500 truncate max-w-[200px]">
+              <p className="text-[11px] text-zinc-500 truncate max-w-[155px] xl:max-w-[195px]">
                 {settings.trackingPaused
                   ? 'Tracking paused'
                   : isActivelyTracking && session?.domain
@@ -462,8 +462,8 @@ export const DashboardApp: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div className="flex items-center gap-1 bg-[#0A0A0C] border border-white/[0.08] rounded-xl p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-[#0A0A0C] border border-white/[0.08] rounded-xl p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
               <button
                 type="button"
                 onClick={() => setAnchorKey((k) => shiftAnchorKey(mode, k, -1))}
@@ -472,11 +472,11 @@ export const DashboardApp: React.FC = () => {
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <div className="px-2 sm:px-2.5 text-center min-w-[116px] sm:min-w-[148px]">
-                <div className="text-xs font-semibold text-white leading-tight">
+              <div className="px-1.5 sm:px-2 text-center min-w-[104px] xl:min-w-[132px]">
+                <div className="text-xs font-semibold text-white leading-tight whitespace-nowrap">
                   {rangeLabel.primary}
                 </div>
-                <div className="text-[10px] text-zinc-500 leading-tight mt-0.5">
+                <div className="text-[10px] text-zinc-500 leading-tight mt-0.5 whitespace-nowrap">
                   {rangeLabel.secondary}
                 </div>
               </div>
@@ -484,7 +484,7 @@ export const DashboardApp: React.FC = () => {
                 type="button"
                 disabled={!canStepForward}
                 onClick={() => setAnchorKey((k) => shiftAnchorKey(mode, k, 1))}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="p-1 sm:p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
                 aria-label="Next period"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -503,16 +503,16 @@ export const DashboardApp: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-1.5 xl:gap-2 shrink-0 whitespace-nowrap">
             <RefreshButton showSyncedLabel onRefresh={handleForceSync} />
 
             <button
               type="button"
               onClick={() => setReportCardOpen(true)}
               title="Generate Shareable Report Card (PNG / PDF)"
-              className="screenly-glass-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-200 hover:text-white cursor-pointer"
+              className="screenly-glass-btn inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-200 hover:text-white cursor-pointer whitespace-nowrap"
             >
-              <Award className="w-3.5 h-3.5 text-purple-400" />
+              <Award className="w-3.5 h-3.5 text-purple-400 shrink-0" />
               <span>Report Card</span>
             </button>
 
@@ -521,17 +521,17 @@ export const DashboardApp: React.FC = () => {
                 type="button"
                 onClick={handleStopFocus}
                 title="Shortcut: Alt+F"
-                className="screenly-glass-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl !bg-purple-500/20 !border-purple-400/45 text-xs font-semibold text-purple-200 cursor-pointer tabular-nums"
+                className="screenly-glass-btn inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl !bg-purple-500/20 !border-purple-400/45 text-xs font-semibold text-purple-200 cursor-pointer tabular-nums whitespace-nowrap"
               >
-                <Square className="w-3.5 h-3.5 fill-current text-purple-400" />
+                <Square className="w-3.5 h-3.5 fill-current text-purple-400 shrink-0" />
                 <span>Focus {formatCountdown(focusRemainingSecs)} · Stop</span>
               </button>
             ) : activeScheduleName ? (
               <span
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/35 text-xs font-medium text-purple-400"
+                className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/35 text-xs font-medium text-purple-400 whitespace-nowrap"
                 title="Scheduled Focus active"
               >
-                <Flame className="w-3.5 h-3.5 text-purple-400" />
+                <Flame className="w-3.5 h-3.5 text-purple-400 shrink-0" />
                 <span>{activeScheduleName}</span>
               </span>
             ) : (
@@ -539,9 +539,9 @@ export const DashboardApp: React.FC = () => {
                 type="button"
                 onClick={() => setFocusModalOpen(true)}
                 title="Focus Mode (Alt+F)"
-                className="screenly-glass-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-200 hover:text-white cursor-pointer"
+                className="screenly-glass-btn inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-200 hover:text-white cursor-pointer whitespace-nowrap"
               >
-                <Flame className="w-3.5 h-3.5 text-purple-400" />
+                <Flame className="w-3.5 h-3.5 text-purple-400 shrink-0" />
                 <span>Focus</span>
               </button>
             )}
@@ -550,7 +550,7 @@ export const DashboardApp: React.FC = () => {
               type="button"
               onClick={handleTogglePause}
               title="Pause / Resume (Alt+P)"
-              className={`screenly-glass-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer ${
+              className={`screenly-glass-btn inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer whitespace-nowrap ${
                 settings.trackingPaused
                   ? '!bg-amber-500/20 !border-amber-400/45 text-amber-200'
                   : 'text-zinc-300 hover:text-white'
@@ -558,12 +558,12 @@ export const DashboardApp: React.FC = () => {
             >
               {settings.trackingPaused ? (
                 <>
-                  <Play className="w-3.5 h-3.5 fill-current text-amber-400" />
+                  <Play className="w-3.5 h-3.5 fill-current text-amber-400 shrink-0" />
                   <span>Resume</span>
                 </>
               ) : (
                 <>
-                  <Pause className="w-3.5 h-3.5 text-zinc-400" />
+                  <Pause className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                   <span>Pause</span>
                 </>
               )}
@@ -572,7 +572,7 @@ export const DashboardApp: React.FC = () => {
             <button
               type="button"
               onClick={() => openSettings('appearance')}
-              className="screenly-glass-btn p-2 rounded-xl text-zinc-300 hover:text-white cursor-pointer"
+              className="screenly-glass-btn p-2 rounded-xl text-zinc-300 hover:text-white cursor-pointer shrink-0"
               aria-label="Open Settings"
               title="Settings"
             >

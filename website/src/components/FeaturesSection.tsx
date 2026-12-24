@@ -47,10 +47,10 @@ const CAPABILITY_TABS: Array<{
     id: 'rules',
     label: 'Customization',
     headline: 'Tailored to Your Workflow',
-    summary: 'Personalize dark or light themes, accent colors, categories, and card layout.',
+    summary: 'Personalize OLED dark accent colors, categories, and Bento card layout.',
     points: [
       { title: '#1–#6 Block Ordering', detail: 'Rearrange all 6 Bento cards right inside Settings.' },
-      { title: 'Themes & Neon Palettes', detail: 'Switch OLED Dark or Clean Light with Violet Lime & Neon Luxe.' },
+      { title: 'OLED Dark & Accents', detail: 'Pitch-black canvas with Frosty Mint & 5 curated accent presets.' },
       { title: 'Rename & Color Categories', detail: 'Customize groups, swatches, and productivity weights.' },
       { title: 'Domain, Title & Rules', detail: 'Switch tracking granularity or ignore internal hosts.' },
     ],

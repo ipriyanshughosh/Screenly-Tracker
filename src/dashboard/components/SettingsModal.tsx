@@ -33,7 +33,6 @@ import {
   DEFAULT_DASHBOARD_CARD_ORDER,
   RETENTION_OPTIONS,
   SCHEDULE_PRESETS,
-  THEME_OPTIONS,
 } from '../../shared/constants';
 import { sendBgMessage } from '../../shared/messaging';
 import {
@@ -64,7 +63,6 @@ import type {
   DashboardCardId,
   DomainMeta,
   FocusSchedule,
-  ThemeMode,
   TrackerSettings,
   TrackingDisplayMode,
 } from '../../shared/types';
@@ -132,23 +130,6 @@ const TABS: Array<{ id: SettingsTab; label: string; icon: React.ReactNode }> = [
   { id: 'ignore', label: 'Ignore List', icon: <Shield className="w-3.5 h-3.5" /> },
   { id: 'data', label: 'Data & Backup', icon: <Database className="w-3.5 h-3.5" /> },
 ];
-
-const ThemeSwatch: React.FC<{ mode: ThemeMode }> = ({ mode }) => {
-  if (mode === 'oled') {
-    return (
-      <span
-        className="w-7 h-7 rounded-[7px] shrink-0 block"
-        style={{ backgroundColor: '#000000', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.2)' }}
-      />
-    );
-  }
-  return (
-    <span
-      className="w-7 h-7 rounded-[7px] shrink-0 block"
-      style={{ backgroundColor: '#F5F5F7', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.16)' }}
-    />
-  );
-};
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
@@ -796,48 +777,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {activeTab === 'appearance' && (
                 <>
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">Theme</h3>
-                    <p className="text-xs text-zinc-400 mb-3">
-                      Switch instantaneously between Dark and Light mode across Popup and Dashboard.
-                    </p>
-                    <div className="grid grid-cols-2 gap-3">
-                      {THEME_OPTIONS.map((t) => {
-                        const selected = draft.appearance.theme === t.id;
-                        return (
-                          <button
-                            key={t.id}
-                            type="button"
-                            onClick={() => updateAppearance({ theme: t.id })}
-                            style={
-                              selected
-                                ? {
-                                    borderColor: 'var(--accent-color)',
-                                    backgroundColor: 'var(--accent-soft)',
-                                  }
-                                : {
-                                    borderColor: 'var(--border-hairline)',
-                                    backgroundColor: 'var(--bg-subcard)',
-                                  }
-                            }
-                            className="flex items-center gap-2.5 p-3 rounded-xl border text-left transition-all cursor-pointer active:scale-[0.98]"
-                          >
-                            <ThemeSwatch mode={t.id} />
-                            <span className="text-xs font-semibold text-white truncate flex-1">
-                              {t.name}
-                            </span>
-                            {selected && (
-                              <Check
-                                className="w-3.5 h-3.5 shrink-0"
-                                style={{ color: 'var(--accent-color)' }}
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="pt-4" style={{ borderTop: '1px solid var(--border-hairline)' }}>
                     <h3 className="text-sm font-semibold text-white mb-1">Accent Color</h3>
                     <p className="text-xs text-zinc-400 mb-3">
                       Highlight accent for controls, active states, and progress rings.

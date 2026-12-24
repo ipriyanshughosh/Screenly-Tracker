@@ -1,6 +1,6 @@
 export type DateRangeMode = 'day' | 'week' | 'month';
 
-export type ThemeMode = 'oled' | 'light';
+export type ThemeMode = 'oled';
 
 export type AccentPreset =
   | 'blue'

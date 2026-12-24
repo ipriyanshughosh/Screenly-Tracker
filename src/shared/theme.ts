@@ -21,41 +21,17 @@ export function normalizeDashboardOrder(order: unknown): DashboardCardId[] {
 
 const THEME_CACHE_KEY = 'screenly_appearance_cache';
 
-const ACCENT_HEATMAP_STOPS: Record<
-  AccentPreset,
-  {
-    oled: [string, string, string, string];
-    light: [string, string, string, string];
-  }
-> = {
-  blue: {
-    oled: ['#172554', '#1d4ed8', '#3b82f6', '#60a5fa'],
-    light: ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'],
-  },
-  indigo: {
-    oled: ['#1e1b4b', '#4338ca', '#6366f1', '#818cf8'],
-    light: ['#e0e7ff', '#a5b4fc', '#6366f1', '#4338ca'],
-  },
-  purple: {
-    oled: ['#3b0764', '#7e22ce', '#a855f7', '#c084fc'],
-    light: ['#f3e8ff', '#d8b4fe', '#a855f7', '#7e22ce'],
-  },
-  emerald: {
-    oled: ['#052e16', '#0d5e2f', '#17c662', '#f5ff6c'],
-    light: ['#d1fae5', '#6ee7b7', '#17c662', '#047857'],
-  },
-  amber: {
-    oled: ['#451a03', '#b45309', '#f59e0b', '#fbbf24'],
-    light: ['#fef3c7', '#fcd34d', '#f59e0b', '#b45309'],
-  },
-  rose: {
-    oled: ['#4c0519', '#be123c', '#f43f5e', '#fb7185'],
-    light: ['#ffe4e6', '#fda4af', '#f43f5e', '#be123c'],
-  },
+const ACCENT_HEATMAP_STOPS: Record<AccentPreset, [string, string, string, string]> = {
+  blue: ['#172554', '#1d4ed8', '#3b82f6', '#60a5fa'],
+  indigo: ['#1e1b4b', '#4338ca', '#6366f1', '#818cf8'],
+  purple: ['#3b0764', '#7e22ce', '#a855f7', '#c084fc'],
+  emerald: ['#052e16', '#0d5e2f', '#17c662', '#f5ff6c'],
+  amber: ['#451a03', '#b45309', '#f59e0b', '#fbbf24'],
+  rose: ['#4c0519', '#be123c', '#f43f5e', '#fb7185'],
 };
 
-export function resolveEffectiveTheme(theme: AppearanceSettings['theme']): 'oled' | 'light' {
-  return theme === 'light' ? 'light' : 'oled';
+export function resolveEffectiveTheme(_theme?: AppearanceSettings['theme']): 'oled' {
+  return 'oled';
 }
 
 export function getAccentHex(accent: AppearanceSettings['accent']): string {
@@ -64,10 +40,9 @@ export function getAccentHex(accent: AppearanceSettings['accent']): string {
 
 export function getAccentHeatmapStops(
   accent: AppearanceSettings['accent'],
-  theme: 'oled' | 'light',
+  _theme?: 'oled',
 ): [string, string, string, string] {
-  const palette = ACCENT_HEATMAP_STOPS[accent] ?? ACCENT_HEATMAP_STOPS.blue;
-  return palette[theme];
+  return ACCENT_HEATMAP_STOPS[accent] ?? ACCENT_HEATMAP_STOPS.emerald;
 }
 
 export function resolveHolidayPreferences(
@@ -145,5 +120,5 @@ export function applyAppearance(appearance: AppearanceSettings | undefined): voi
   root.style.setProperty('--heat-2', heatStops[1]);
   root.style.setProperty('--heat-3', heatStops[2]);
   root.style.setProperty('--heat-4', heatStops[3]);
-  root.style.colorScheme = effective === 'light' ? 'light' : 'dark';
+  root.style.colorScheme = 'dark';
 }

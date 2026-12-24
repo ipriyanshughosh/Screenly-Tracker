@@ -447,7 +447,7 @@ describe('tracker engine & mindful blocking', () => {
       settings: {
         ...DEFAULT_SETTINGS,
         globalDailyLimitSeconds: 5400,
-        appearance: { theme: 'light', accent: 'emerald' },
+        appearance: { theme: 'oled', accent: 'blue' },
       },
     });
     await engine.handleMessage({ type: 'START_FOCUS', durationMinutes: 25 });

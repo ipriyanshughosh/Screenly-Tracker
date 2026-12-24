@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Screenly : Mindful Screen Time Tracker",
   "short_name": "Screenly",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ultra-lightweight, 100% local, privacy-first browser screen time tracker, focus timer, and mindful limits.",
   "icons": {
     "16": "icons/icon-16.png",

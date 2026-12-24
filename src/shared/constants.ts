@@ -8,7 +8,6 @@ import type {
   FocusSchedule,
   FocusState,
   LiveSession,
-  ThemeMode,
   TrackerSettings,
 } from './types';
 
@@ -538,11 +537,6 @@ export const DEFAULT_APPEARANCE: AppearanceSettings = {
   holidaySnowEnabled: true,
   dashboardCardOrder: [...DEFAULT_DASHBOARD_CARD_ORDER],
 };
-
-export const THEME_OPTIONS: Array<{ id: ThemeMode; name: string }> = [
-  { id: 'oled', name: 'Dark' },
-  { id: 'light', name: 'Light' },
-];
 
 export const DEFAULT_BREAK_REMINDER: BreakReminderSettings = {
   enabled: true,
